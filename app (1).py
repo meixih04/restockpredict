@@ -46,7 +46,7 @@ if file_restock and file_mapping and file_batch:
 
     # 判断是否需要空运补货
     df_restock["是否需要空运"] = (df_restock["最终补货量"] > 0) & (df_restock["10日累计销量"] > df_restock["当前库存"])
-    df_restock["物流方式"] = df_restock["是否需要空运"].apply(lambda x: "空运(3天)" if x else "海运/待定(10天)")
+    df_restock["物流方式"] = df_restock["是否需要空运"].apply(lambda x: "空运(20天)" if x else "海运/待定(30天)")
 
     # 只筛选需要空运的数据
     df_air = df_restock[df_restock["是否需要空运"]].copy()
